@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Briceño Aguilar | Contabilidad, Control Interno y Fianzas</title>
+    <meta name="description" content="Portafolio profesional y CV de David Briceño Aguilar - Especialista en Contabilidad, Control Interno, Fianzas y Gestión de Proyectos en Managua, Nicaragua.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            850: '#0d2240',
+                            900: '#091930',
+                            950: '#050f1e',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos personalizados para impresión en PDF y animaciones sutiles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 11pt;
+            }
+            section {
+                padding-top: 1.25rem !important;
+                padding-bottom: 1.25rem !important;
+                break-inside: avoid;
+            }
+            .shadow-lg, .shadow-xl, .shadow-md, .shadow-sm {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #cbd5e1 !important;
+            }
+            .timeline-details {
+                display: block !important;
+                max-height: none !important;
+                opacity: 1 !important;
+            }
+        }
+
+        /* Transición suave para acordeones de experiencia */
+        .timeline-details {
+            transition: all 0.3s ease-in-out;
+        }
+        
+        /* Patrón de fondo sutil */
+        .hero-pattern {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Notificación Toast para acciones (copiado, descarga, etc.) -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-navy-900 dark:bg-slate-800 text-white px-5 py-3 rounded-xl shadow-2xl border border-cyan-500/30 flex items-center gap-3 text-sm font-medium">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-cyan-400 text-base"></i>
+        <span id="toast-message">Acción completada</span>
+    </div>
+
+    <!-- Barra de Navegación Fija -->
+    <header class="no-print sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-navy-950/85 border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Marca / Monograma -->
+                <a href="#inicio" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-navy-900 to-cyan-700 dark:from-cyan-500 dark:to-blue-700 text-white font-heading font-bold flex items-center justify-center text-sm shadow-sm group-hover:scale-105 transition-transform">
+                        DB
+                    </div>
+                    <span class="font-heading font-bold text-slate-900 dark:text-white tracking-tight hidden sm:inline">
+                        David Briceño
+                    </span>
+                </a>
+
+                <!-- Enlaces de Navegación Desktop -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+                    <a href="#inicio" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Inicio</a>
+                    <a href="#perfil" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Perfil</a>
+                    <a href="#experiencia" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Experiencia</a>
+                    <a href="#habilidades" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Habilidades</a>
+                    <a href="#formacion" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Formación</a>
+                    <a href="#contacto" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Controles de Acción (Tema, PDF, Descargar HTML) -->
+                <div class="flex items-center gap-2">
+                    <!-- Selector Modo Claro/Oscuro -->
+                    <button id="theme-toggle" aria-label="Cambiar tema" title="Cambiar modo claro/oscuro" class="p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 transition-colors">
+                        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+
+                    <!-- Botón Imprimir / Guardar PDF -->
+                    <button onclick="printCV()" title="Imprimir o guardar como PDF" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-navy-850 dark:bg-cyan-600 dark:hover:bg-cyan-500 text-white text-xs sm:text-sm font-medium shadow-sm transition-all">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>CV PDF</span>
+                    </button>
+
+                    <!-- Botón Descargar código fuente index.html para GitHub Pages -->
+                    <button onclick="downloadSourceHTML()" title="Descargar index.html para GitHub Pages" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-medium transition-all">
+                        <i class="fa-brands fa-github"></i>
+                        <span>index.html</span>
+                    </button>
+
+                    <!-- Botón Menú Móvil -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-navy-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#inicio" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Inicio</a>
+            <a href="#perfil" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Perfil Profesional</a>
+            <a href="#experiencia" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Experiencia Laboral</a>
+            <a href="#habilidades" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Habilidades y Herramientas</a>
+            <a href="#formacion" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Certificaciones y Formación</a>
+            <a href="#contacto" class="mobile-link block px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Contacto y Referencias</a>
+            <button onclick="downloadSourceHTML()" class="w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-cyan-600 dark:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+                <i class="fa-brands fa-github"></i> Descargar index.html (GitHub Pages)
+            </button>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="relative overflow-hidden hero-pattern pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-slate-200/70 dark:border-slate-800/80">
+        <!-- Resplandor decorativo -->
+        <div class="no-print pointer-events-none absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-3xl"></div>
+        <div class="no-print pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 bg-amber-500/10 dark:bg-amber-500/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-12">
+                
+                <!-- Columna Avatar / Foto Profesional -->
+                <div class="flex flex-col items-center shrink-0">
+                    <div class="relative group">
+                        <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1.5 bg-gradient-to-tr from-navy-900 via-cyan-600 to-amber-500 shadow-xl">
+                            <div id="avatar-container" class="w-full h-full rounded-full bg-navy-900 flex items-center justify-center overflow-hidden relative">
+                                <!-- Monograma por defecto -->
+                                <span id="avatar-monogram" class="font-heading font-extrabold text-4xl sm:text-5xl text-white tracking-wider select-none">
+                                    DB
+                                </span>
+                                <!-- Imagen cargada localmente por el usuario (oculta hasta subir) -->
+                                <img id="avatar-image" src="" alt="David Briceño Aguilar" class="hidden w-full h-full object-cover">
+                            </div>
+                        </div>
+                        
+                        <!-- Botón sutil para subir foto en vista previa local -->
+                        <label for="photo-upload" title="Cargar fotografía profesional (vista previa local)" class="no-print absolute bottom-1 right-1 w-9 h-9 rounded-full bg-white dark:bg-slate-800 text-navy-900 dark:text-cyan-400 border border-slate-200 dark:border-slate-700 shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-camera text-xs"></i>
+                            <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                        </label>
+                    </div>
+                    <span class="no-print mt-3 text-[11px] text-slate-500 dark:text-slate-400 text-center">
+                        Haz clic en <i class="fa-solid fa-camera"></i> para probar tu foto
+                    </span>
+                </div>
+
+                <!-- Columna Información Principal -->
+                <div class="flex-1 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/60 border border-cyan-200 dark:border-cyan-800/60 text-cyan-800 dark:text-cyan-300 text-xs font-semibold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Disponible para oportunidades corporativas y proyectos
+                    </div>
+
+                    <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 dark:text-white tracking-tight">
+                        David Briceño Aguilar
+                    </h1>
+
+                    <p class="mt-2.5 text-base sm:text-xl font-semibold text-cyan-700 dark:text-cyan-400">
+                        Contabilidad <span class="text-amber-500 mx-1">|</span> Control Interno <span class="text-amber-500 mx-1">|</span> Fianzas y Gestión de Proyectos
+                    </p>
+
+                    <div class="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-sm text-slate-600 dark:text-slate-300">
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-location-dot text-cyan-600 dark:text-cyan-400"></i>
+                            Managua, Nicaragua
+                        </span>
+                        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-envelope text-cyan-600 dark:text-cyan-400"></i>
+                            davidbricenoaguilar@gmail.com
+                        </span>
+                        <span class="hidden sm:inline text-slate-300 dark:text-slate-700">•</span>
+                        <span class="inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-phone text-cyan-600 dark:text-cyan-400"></i>
+                            (505) 8291-4443
+                        </span>
+                    </div>
+
+                    <p id="perfil" class="mt-5 text-slate-600 dark:text-slate-300 leading-relaxed text-sm sm:text-base max-w-3xl">
+                        Profesional con más de 8 años de experiencia en contabilidad, administración y el sector asegurador, enfocado en control interno, análisis financiero y optimización de flujos de trabajo. Cuento con 5 años de trayectoria continua en el área de Fianzas de <strong class="font-semibold text-navy-900 dark:text-white">MAPFRE Nicaragua</strong> (iniciando en modalidad tercerizada y promovido a contratación directa por desempeño). Sólida base en contabilidad en Excel, fortalecida con <strong class="font-semibold text-navy-900 dark:text-white">Power BI e IA aplicada</strong> para impulsar la eficiencia operativa y respaldar la toma de decisiones.
+                    </p>
+
+                    <!-- Botones de Acción Hero -->
+                    <div class="no-print mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <a href="#contacto" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-navy-900 hover:bg-navy-850 dark:bg-cyan-600 dark:hover:bg-cyan-500 text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>Contactar Directamente</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/david-briceno-aguilar505" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-sm shadow-sm transition-all">
+                            <i class="fa-brands fa-linkedin text-[#0A66C2] dark:text-cyan-400 text-base"></i>
+                            <span>Perfil en LinkedIn</span>
+                        </a>
+                        <button onclick="printCV()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-semibold text-sm transition-all">
+                            <i class="fa-solid fa-print"></i>
+                            <span>Descargar / Imprimir CV</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Métricas Destacadas (KPIs Visuales) -->
+            <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white dark:bg-navy-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-xl bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Trayectoria</span>
+                    </div>
+                    <h3 class="mt-3 font-heading text-2xl font-extrabold text-navy-900 dark:text-white">+8 Años</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">De Experiencia Contable y Aseguradora</p>
+                </div>
+
+                <div class="bg-white dark:bg-navy-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">Especialización</span>
+                    </div>
+                    <h3 class="mt-3 font-heading text-2xl font-extrabold text-navy-900 dark:text-white">5 Años</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">En Fianzas MAPFRE Nicaragua</p>
+                </div>
+
+                <div class="bg-white dark:bg-navy-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Analítica</span>
+                    </div>
+                    <h3 class="mt-3 font-heading text-xl font-extrabold text-navy-900 dark:text-white">Excel & Power BI</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">Modelado Financiero y Reportes</p>
+                </div>
+
+                <div class="bg-white dark:bg-navy-900/90 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 shadow-sm hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between">
+                        <span class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-microchip"></i>
+                        </span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Innovación</span>
+                    </div>
+                    <h3 class="mt-3 font-heading text-xl font-extrabold text-navy-900 dark:text-white">IA Aplicada</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">& Control Interno de Procesos</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Experiencia Laboral -->
+    <section id="experiencia" class="py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Trayectoria Profesional</span>
+                    <h2 class="mt-1 font-heading text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
+                        Experiencia Laboral
+                    </h2>
+                </div>
+
+                <!-- Filtros Interactivos de Experiencia -->
+                <div class="no-print flex flex-wrap items-center gap-2">
+                    <button onclick="filterExperience('all', this)" class="exp-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white dark:bg-cyan-600 transition-colors">
+                        Todas (4)
+                    </button>
+                    <button onclick="filterExperience('fianzas', this)" class="exp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-colors">
+                        Fianzas y Seguros
+                    </button>
+                    <button onclick="filterExperience('contabilidad', this)" class="exp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-colors">
+                        Contabilidad
+                    </button>
+                </div>
+            </div>
+
+            <!-- Línea de Tiempo Interactiva -->
+            <div class="relative border-l-2 border-cyan-600/30 dark:border-cyan-500/30 ml-3 sm:ml-6 space-y-8">
+
+                <!-- Puesto 1: MAPFRE -->
+                <div class="exp-card relative pl-7 sm:pl-10" data-category="fianzas">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyan-600 dark:bg-cyan-400 ring-4 ring-slate-50 dark:ring-navy-950"></span>
+                    
+                    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-heading text-lg sm:text-xl font-bold text-navy-900 dark:text-white">
+                                        ASISTENTE DE FIANZAS
+                                    </h3>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                                        Promoción por desempeño
+                                    </span>
+                                </div>
+                                <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400 mt-0.5">
+                                    MAPFRE Seguros Nicaragua, S.A.
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">
+                                    <i class="fa-regular fa-calendar text-cyan-600 dark:text-cyan-400"></i>
+                                    Mayo 2022 - Agosto 2026
+                                </span>
+                                <button onclick="toggleExpDetails(this)" aria-label="Expandir o contraer detalles" class="no-print p-2 rounded-lg text-slate-400 hover:text-cyan-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                    <i class="fa-solid fa-chevron-up transition-transform duration-300"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="mt-2 text-xs sm:text-sm italic text-slate-500 dark:text-slate-400">
+                            Contratación directa tras desempeño destacado en modalidad tercerizada (5 años continuos en el área).
+                        </p>
+
+                        <div class="timeline-details mt-4 grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-slate-600 dark:text-slate-300">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-100 dark:border-slate-800/80">
+                                <h4 class="font-semibold text-navy-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-file-signature text-cyan-600 dark:text-cyan-400"></i>
+                                    Suscripción y emisión
+                                </h4>
+                                <p class="mt-1 text-xs sm:text-sm leading-relaxed">
+                                    Gestión integral y emisión de fianzas ordinarias y líneas de fianzas, verificando requisitos legales y financieros.
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-100 dark:border-slate-800/80">
+                                <h4 class="font-semibold text-navy-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-scale-balanced text-cyan-600 dark:text-cyan-400"></i>
+                                    Reaseguro y gestión de riesgos
+                                </h4>
+                                <p class="mt-1 text-xs sm:text-sm leading-relaxed">
+                                    Administración y aplicación de distribución de reaseguro facultativo y automático bajo normativas corporativas.
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-100 dark:border-slate-800/80">
+                                <h4 class="font-semibold text-navy-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-coins text-amber-500"></i>
+                                    Control financiero y primas
+                                </h4>
+                                <p class="mt-1 text-xs sm:text-sm leading-relaxed">
+                                    Cálculo, reporte y validación de primas emitidas, derechos de emisión y seguimiento riguroso a la aplicación de pagos.
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-100 dark:border-slate-800/80">
+                                <h4 class="font-semibold text-navy-900 dark:text-white flex items-center gap-2">
+                                    <i class="fa-solid fa-layer-group text-amber-500"></i>
+                                    Contragarantías y cúmulos
+                                </h4>
+                                <p class="mt-1 text-xs sm:text-sm leading-relaxed">
+                                    Control e integración sistemática de contragarantías, actualización del Cúmulo de Líneas de Fianzas y mejoras de control en Excel.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Puesto 2: SMAPSA / MAPFRE -->
+                <div class="exp-card relative pl-7 sm:pl-10" data-category="fianzas">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-navy-900 dark:bg-cyan-500 ring-4 ring-slate-50 dark:ring-navy-950"></span>
+                    
+                    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-heading text-lg sm:text-xl font-bold text-navy-900 dark:text-white">
+                                    AUXILIAR ADMINISTRATIVO DE FIANZAS <span class="text-sm font-medium text-slate-500 dark:text-slate-400">(Asignado a MAPFRE Nicaragua)</span>
+                                </h3>
+                                <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400 mt-0.5">
+                                    Servicios Múltiples en Administración de Personal, S.A. (SMAPSA)
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">
+                                    <i class="fa-regular fa-calendar text-cyan-600 dark:text-cyan-400"></i>
+                                    Septiembre 2021 - Mayo 2022
+                                </span>
+                                <button onclick="toggleExpDetails(this)" aria-label="Expandir o contraer detalles" class="no-print p-2 rounded-lg text-slate-400 hover:text-cyan-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                    <i class="fa-solid fa-chevron-up transition-transform duration-300"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="mt-2 text-xs sm:text-sm italic text-slate-500 dark:text-slate-400">
+                            Servicio tercerizado en el área de Fianzas de MAPFRE Seguros Nicaragua.
+                        </p>
+
+                        <ul class="timeline-details mt-4 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check-circle text-cyan-600 dark:text-cyan-400 mt-1 shrink-0"></i>
+                                <span><strong class="text-navy-900 dark:text-white">Soporte operativo (cierre 2021):</strong> Gestión y seguimiento de correos y solicitudes de fianzas, respaldando el crecimiento de la cartera sin afectar tiempos de respuesta.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check-circle text-cyan-600 dark:text-cyan-400 mt-1 shrink-0"></i>
+                                <span><strong class="text-navy-900 dark:text-white">Archivo y trazabilidad:</strong> Creación, digitalización y control de expedientes físicos del Archivo de Afianzados, optimizando tiempos de búsqueda y auditoría.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-award text-amber-500 mt-1 shrink-0"></i>
+                                <span><strong class="text-navy-900 dark:text-white">Atención y logro destacado:</strong> Atención especializada a clientes y corredores en trámites de suscripción; absorbido y contratado directamente por MAPFRE en mayo 2022.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Puesto 3: Click Creative Design -->
+                <div class="exp-card relative pl-7 sm:pl-10" data-category="contabilidad">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-navy-950"></span>
+                    
+                    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-heading text-lg sm:text-xl font-bold text-navy-900 dark:text-white">
+                                    AUXILIAR CONTABLE
+                                </h3>
+                                <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400 mt-0.5">
+                                    Click Creative Design
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">
+                                    <i class="fa-regular fa-calendar text-cyan-600 dark:text-cyan-400"></i>
+                                    Noviembre 2019 - Enero 2021
+                                </span>
+                                <button onclick="toggleExpDetails(this)" aria-label="Expandir o contraer detalles" class="no-print p-2 rounded-lg text-slate-400 hover:text-cyan-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                    <i class="fa-solid fa-chevron-up transition-transform duration-300"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <ul class="timeline-details mt-4 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check-circle text-cyan-600 dark:text-cyan-400 mt-1 shrink-0"></i>
+                                <span><strong class="text-navy-900 dark:text-white">Contabilidad en Excel:</strong> Registro y conciliación de ingresos, egresos, cuentas por cobrar, cuentas por pagar y rendición de fondos asignados en hojas estructuradas.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check-circle text-cyan-600 dark:text-cyan-400 mt-1 shrink-0"></i>
+                                <span><strong class="text-navy-900 dark:text-white">Conciliaciones y soporte:</strong> Elaboración de conciliaciones bancarias mensuales, verificación de facturas y respaldo documental para cierres contables.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Puesto 4: Guardabarranco Travel & Services -->
+                <div class="exp-card relative pl-7 sm:pl-10" data-category="contabilidad">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-navy-950"></span>
+                    
+                    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="font-heading text-lg sm:text-xl font-bold text-navy-900 dark:text-white">
+                                    AUXILIAR CONTABLE
+                                </h3>
+                                <p class="text-sm font-semibold text-cyan-700 dark:text-cyan-400 mt-0.5">
+                                    Guardabarranco Travel & Services
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-semibold">
+                                    <i class="fa-regular fa-calendar text-cyan-600 dark:text-cyan-400"></i>
+                                    Noviembre 2017 - Octubre 2019
+                                </span>
+                                <button onclick="toggleExpDetails(this)" aria-label="Expandir o contraer detalles" class="no-print p-2 rounded-lg text-slate-400 hover:text-cyan-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                                    <i class="fa-solid fa-chevron-up transition-transform duration-300"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <ul class="timeline-details mt-4 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check-circle text-cyan-600 dark:text-cyan-400 mt-1 shrink-0"></i>
+                                <span><strong class="text-navy-900 dark:text-white">Contabilidad operativa en Excel:</strong> Registro y conciliación de ingresos y egresos, gestión integral de cuentas por cobrar y por pagar, y control de proveedores.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-check-circle text-cyan-600 dark:text-cyan-400 mt-1 shrink-0"></i>
+                                <span><strong class="text-navy-900 dark:text-white">Efectivo y archivo:</strong> Arqueos y liquidación de caja chica, conciliaciones bancarias y organización del archivo contable físico y digital.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Habilidades Clave & Stack Tecnológico -->
+    <section id="habilidades" class="py-16 sm:py-20 bg-white dark:bg-navy-900/50 border-y border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Competencias & Herramientas</span>
+                <h2 class="mt-1 font-heading text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
+                    Habilidades Clave & Stack Tecnológico
+                </h2>
+                <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                    Combinación de rigor financiero, gestión de riesgos aseguradores y automatización analítica para la toma de decisiones.
+                </p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Skill 1 -->
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-navy-900 dark:bg-cyan-950 text-cyan-400 flex items-center justify-center">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <span class="text-xs font-bold text-cyan-700 dark:text-cyan-400">Avanzado</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-navy-900 dark:text-white text-base">Contabilidad y Control Interno</h3>
+                    <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Conciliaciones bancarias, CxC/CxP, arqueos, auditoría documental y cierres contables.</p>
+                    <div class="mt-4 w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5">
+                        <div class="bg-gradient-to-r from-navy-900 to-cyan-500 h-1.5 rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-file-excel"></i>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Experto</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-navy-900 dark:text-white text-base">Microsoft Excel Financiero y Power BI</h3>
+                    <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Modelos financieros, dashboards ejecutivos, DAX, Power Query y visualización de datos.</p>
+                    <div class="mt-4 w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5">
+                        <div class="bg-gradient-to-r from-emerald-600 to-cyan-500 h-1.5 rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-600/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <span class="text-xs font-bold text-cyan-700 dark:text-cyan-400">Especialista</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-navy-900 dark:text-white text-base">Gestión de Fianzas y Análisis de Riesgos</h3>
+                    <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Suscripción, emisión, reaseguro facultativo/automático, contragarantías y control de cúmulos.</p>
+                    <div class="mt-4 w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5">
+                        <div class="bg-gradient-to-r from-navy-900 to-cyan-500 h-1.5 rounded-full" style="width: 96%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <span class="text-xs font-bold text-amber-600 dark:text-amber-400">IA & Procesos</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-navy-900 dark:text-white text-base">Optimización de Flujos de Trabajo</h3>
+                    <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Estandarización operativa, digitalización documental e integración de IA aplicada.</p>
+                    <div class="mt-4 w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5">
+                        <div class="bg-gradient-to-r from-amber-500 to-cyan-500 h-1.5 rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 5 -->
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <span class="text-xs font-bold text-blue-600 dark:text-blue-400">Proyectos</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-navy-900 dark:text-white text-base">Liderazgo y Gestión de Equipos</h3>
+                    <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Coordinación interdepartamental, seguimiento de entregables y administración de proyectos.</p>
+                    <div class="mt-4 w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5">
+                        <div class="bg-gradient-to-r from-blue-600 to-cyan-500 h-1.5 rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill 6 & 7 -->
+                <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200/90 dark:border-slate-800 hover:border-cyan-500/50 transition-all">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Corporativo</span>
+                    </div>
+                    <h3 class="font-heading font-bold text-navy-900 dark:text-white text-base">Atención Corporativa y Resolución</h3>
+                    <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Servicio a clientes y corredores de seguros, análisis crítico y resolución ágil de problemas.</p>
+                    <div class="mt-4 w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5">
+                        <div class="bg-gradient-to-r from-indigo-600 to-cyan-500 h-1.5 rounded-full" style="width: 94%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Formación Académica, Certificaciones y Formación Complementaria -->
+    <section id="formacion" class="py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">Desarrollo Continuo</span>
+                <h2 class="mt-1 font-heading text-2xl sm:text-3xl font-extrabold text-navy-900 dark:text-white">
+                    Formación Académica y Certificaciones
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Columna Izquierda: Formación Académica & Complementaria (5 cols) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+                        <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white flex items-center gap-2.5 mb-5">
+                            <i class="fa-solid fa-graduation-cap text-cyan-600 dark:text-cyan-400"></i>
+                            Formación Académica
+                        </h3>
+
+                        <div class="space-y-5">
+                            <div class="border-l-2 border-cyan-500 pl-4">
+                                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-cyan-50 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300">
+                                    En curso
+                                </span>
+                                <h4 class="font-bold text-navy-900 dark:text-white text-sm sm:text-base mt-1">
+                                    Máster en Excel + Power BI
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                                    Ant-Edu "Educación Tecnológica"
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-amber-500 pl-4">
+                                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
+                                    2024
+                                </span>
+                                <h4 class="font-bold text-navy-900 dark:text-white text-sm sm:text-base mt-1">
+                                    Diplomado en Administración de Proyectos
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                                    Keiser University
+                                </p>
+                            </div>
+
+                            <div class="border-l-2 border-slate-300 dark:border-slate-700 pl-4">
+                                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                    2009
+                                </span>
+                                <h4 class="font-bold text-navy-900 dark:text-white text-sm sm:text-base mt-1">
+                                    Br. Técnico en Contaduría
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                                    Inst. Nac. de Admón. y Economía Manuel Olivares Rodríguez
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formación Complementaria -->
+                    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
+                        <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white flex items-center gap-2.5 mb-4">
+                            <i class="fa-solid fa-book-open text-amber-500"></i>
+                            Formación Complementaria
+                        </h3>
+                        <ul class="space-y-3 text-sm text-slate-700 dark:text-slate-300">
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-100 dark:border-slate-800">
+                                <i class="fa-solid fa-building-shield text-cyan-600 dark:text-cyan-400"></i>
+                                <span class="font-medium">Administración de Contratos y Control de Obras / Proyectos</span>
+                            </li>
+                            <li class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-100 dark:border-slate-800">
+                                <i class="fa-solid fa-bullhorn text-cyan-600 dark:text-cyan-400"></i>
+                                <span class="font-medium">Marketing Gerencial</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Certificaciones Destacadas (7 cols) -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm h-full flex flex-col justify-between">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                <h3 class="font-heading text-lg font-bold text-navy-900 dark:text-white flex items-center gap-2.5">
+                                    <i class="fa-solid fa-certificate text-cyan-600 dark:text-cyan-400"></i>
+                                    Certificaciones Profesionales
+                                </h3>
+                                <a href="https://oaiacademy.credential.net/profile/carlosdavidbriceoaguilar253773/wallet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-400 hover:underline">
+                                    <span>Ver Wallet de Credenciales OpenAI</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <!-- Certificación IA 1 -->
+                                <a href="https://oaiacademy.credential.net/profile/carlosdavidbriceoaguilar253773/wallet" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl bg-gradient-to-br from-navy-900 to-navy-850 text-white border border-cyan-500/30 hover:border-cyan-400 transition-all shadow-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">OpenAI Academy</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-cyan-300"></i>
+                                    </div>
+                                    <h4 class="mt-2.5 font-heading font-bold text-sm sm:text-base">Applied AI Foundations</h4>
+                                    <p class="mt-1 text-xs text-slate-300">Aplicación práctica de inteligencia artificial en productividad y análisis.</p>
+                                </a>
+
+                                <!-- Certificación IA 2 -->
+                                <a href="https://oaiacademy.credential.net/profile/carlosdavidbriceoaguilar253773/wallet" target="_blank" rel="noopener noreferrer" class="group p-4 rounded-xl bg-gradient-to-br from-navy-900 to-navy-850 text-white border border-cyan-500/30 hover:border-cyan-400 transition-all shadow-sm">
+                                    <div class="flex items-center justify-between">
+                                        <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">OpenAI Academy</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400 group-hover:text-cyan-300"></i>
+                                    </div>
+                                    <h4 class="mt-2.5 font-heading font-bold text-sm sm:text-base">AI Foundations</h4>
+                                    <p class="mt-1 text-xs text-slate-300">Fundamentos de modelos de lenguaje y flujos asistidos por IA.</p>
+                                </a>
+
+                                <!-- Certificación Power BI -->
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-200 dark:border-slate-800">
+                                    <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 text-xs font-bold">
+                                        <i class="fa-solid fa-chart-column"></i>
+                                        <span>Business Intelligence</span>
+                                    </div>
+                                    <h4 class="mt-2 font-bold text-navy-900 dark:text-white text-sm sm:text-base">Power BI a fondo</h4>
+                                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Modelado de datos, ETL e indicadores visuales de gestión.</p>
+                                </div>
+
+                                <!-- Certificación Excel Avanzado -->
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-200 dark:border-slate-800">
+                                    <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                                        <i class="fa-solid fa-table"></i>
+                                        <span>Analítica Financiera</span>
+                                    </div>
+                                    <h4 class="mt-2 font-bold text-navy-900 dark:text-white text-sm sm:text-base">Excel Avanzado</h4>
+                                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Automatización de reportes, funciones complejas y control financiero.</p>
+                                </div>
+
+                                <!-- Certificación Excel Negocios -->
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-200 dark:border-slate-800">
+                                    <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+                                        <i class="fa-solid fa-briefcase"></i>
+                                        <span>Gestión Empresarial</span>
+                                    </div>
+                                    <h4 class="mt-2 font-bold text-navy-900 dark:text-white text-sm sm:text-base">Fundamentos de Excel para Negocios</h4>
+                                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Estructuración de hojas contables y control administrativo.</p>
+                                </div>
+
+                                <!-- Certificación Datos -->
+                                <div class="p-4 rounded-xl bg-slate-50 dark:bg-navy-950/60 border border-slate-200 dark:border-slate-800">
+                                    <div class="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 text-xs font-bold">
+                                        <i class="fa-solid fa-database"></i>
+                                        <span>Data Analytics</span>
+                                    </div>
+                                    <h4 class="mt-2 font-bold text-navy-900 dark:text-white text-sm sm:text-base">Aspectos básicos: Datos, datos, en todas partes</h4>
+                                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Toma de decisiones basada en evidencia y análisis de datos.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Banner de Verificación de Credenciales -->
+                        <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <span class="text-xs text-slate-500 dark:text-slate-400">
+                                <i class="fa-solid fa-shield-check text-emerald-500 mr-1"></i>
+                                Credenciales verificables digitalmente en OpenAI Academy.
+                            </span>
+                            <a href="https://oaiacademy.credential.net/profile/carlosdavidbriceoaguilar253773/wallet" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-navy-900 dark:text-white text-xs font-semibold transition-colors">
+                                <span>Abrir Wallet Oficial</span>
+                                <i class="fa-solid fa-external-link"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto y Referencias Profesionales -->
+    <section id="contacto" class="py-16 sm:py-20 bg-navy-900 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- Columna Información de Contacto Directo (7 cols) -->
+                <div class="lg:col-span-7">
+                    <span class="text-xs font-bold uppercase tracking-widest text-cyan-400">Conectemos</span>
+                    <h2 class="mt-1 font-heading text-2xl sm:text-3xl font-extrabold text-white">
+                        Información de Contacto
+                    </h2>
+                    <p class="mt-2 text-sm text-slate-300 max-w-xl">
+                        ¿Buscas fortalecer tu equipo de contabilidad, control interno, suscripción de fianzas o análisis financiero? Copia mis datos con un clic o escríbeme directamente.
+                    </p>
+
+                    <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Teléfono con botón Copiar -->
+                        <div class="p-4 rounded-2xl bg-navy-850/90 border border-slate-700/80 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div class="truncate">
+                                    <span class="block text-[11px] uppercase tracking-wider text-slate-400">Teléfono / WhatsApp</span>
+                                    <a href="tel:+50582914443" class="text-sm font-semibold text-white hover:text-cyan-400 transition-colors">
+                                        (505) 8291-4443
+                                    </a>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('(505) 8291-4443', 'Teléfono copiado al portapapeles')" title="Copiar teléfono" class="no-print p-2 rounded-lg bg-slate-800 hover:bg-cyan-600 text-slate-300 hover:text-white transition-colors shrink-0">
+                                <i class="fa-regular fa-copy text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Correo con botón Copiar -->
+                        <div class="p-4 rounded-2xl bg-navy-850/90 border border-slate-700/80 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div class="truncate">
+                                    <span class="block text-[11px] uppercase tracking-wider text-slate-400">Correo Electrónico</span>
+                                    <a href="mailto:davidbricenoaguilar@gmail.com" class="text-sm font-semibold text-white hover:text-cyan-400 transition-colors truncate block">
+                                        davidbricenoaguilar@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('davidbricenoaguilar@gmail.com', 'Correo electrónico copiado')" title="Copiar correo" class="no-print p-2 rounded-lg bg-slate-800 hover:bg-cyan-600 text-slate-300 hover:text-white transition-colors shrink-0">
+                                <i class="fa-regular fa-copy text-xs"></i>
+                            </button>
+                        </div>
+
+                        <!-- Ubicación -->
+                        <div class="p-4 rounded-2xl bg-navy-850/90 border border-slate-700/80 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] uppercase tracking-wider text-slate-400">Ubicación & Movilidad</span>
+                                <p class="text-sm font-semibold text-white">Managua, Nicaragua</p>
+                                <p class="text-xs text-slate-400">Licencia Cats. 1 y 2 • Motocicleta propia</p>
+                            </div>
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <div class="p-4 rounded-2xl bg-navy-850/90 border border-slate-700/80 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-brands fa-linkedin-in"></i>
+                                </div>
+                                <div class="truncate">
+                                    <span class="block text-[11px] uppercase tracking-wider text-slate-400">Red Profesional</span>
+                                    <a href="https://www.linkedin.com/in/david-briceno-aguilar505" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-white hover:text-cyan-400 transition-colors truncate block">
+                                        /in/david-briceno-aguilar505
+                                    </a>
+                                </div>
+                            </div>
+                            <a href="https://www.linkedin.com/in/david-briceno-aguilar505" target="_blank" rel="noopener noreferrer" title="Abrir LinkedIn" class="no-print p-2 rounded-lg bg-slate-800 hover:bg-cyan-600 text-slate-300 hover:text-white transition-colors shrink-0">
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Nota de Privacidad Web (Buenas prácticas) -->
+                    <div class="mt-5 p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-3 text-xs text-slate-400">
+                        <i class="fa-solid fa-user-shield text-cyan-400 mt-0.5 shrink-0"></i>
+                        <p>
+                            <strong class="text-slate-200">Nota de privacidad pública:</strong> Por buenas prácticas de seguridad digital en sitios web públicos, se omite el número de identificación personal y dirección domiciliar exacta. Estos datos están disponibles en el CV completo previa solicitud.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna Referencias Profesionales (5 cols) -->
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Respaldo Profesional</span>
+                    <h3 class="mt-1 font-heading text-xl sm:text-2xl font-extrabold text-white">
+                        Referencias Profesionales
+                    </h3>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-400">
+                        Contactos disponibles para verificación de desempeño y trayectoria laboral.
+                    </p>
+
+                    <div class="mt-6 space-y-4">
+                        <!-- Referencia 1 -->
+                        <div class="p-5 rounded-2xl bg-navy-850/90 border border-slate-700/80 hover:border-cyan-500/40 transition-all">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h4 class="font-heading font-bold text-base text-white">Lic. Grethel Torrez</h4>
+                                    <p class="text-xs font-medium text-cyan-400 mt-0.5">CPA | Analista de Costos Regional</p>
+                                    <p class="mt-2.5 text-sm text-slate-300 flex items-center gap-2">
+                                        <i class="fa-solid fa-phone text-xs text-slate-400"></i>
+                                        <span>(505) 8772-5385</span>
+                                    </p>
+                                </div>
+                                <button onclick="copyToClipboard('(505) 8772-5385', 'Teléfono de Lic. Grethel Torrez copiado')" title="Copiar teléfono" class="no-print p-2 rounded-lg bg-slate-800 hover:bg-cyan-600 text-slate-300 hover:text-white transition-colors">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Referencia 2 -->
+                        <div class="p-5 rounded-2xl bg-navy-850/90 border border-slate-700/80 hover:border-cyan-500/40 transition-all">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h4 class="font-heading font-bold text-base text-white">Lic. Tania Hernández</h4>
+                                    <p class="text-xs font-medium text-cyan-400 mt-0.5">Corredora de Seguros</p>
+                                    <p class="mt-2.5 text-sm text-slate-300 flex items-center gap-2">
+                                        <i class="fa-solid fa-phone text-xs text-slate-400"></i>
+                                        <span>(505) 8802-3999</span>
+                                    </p>
+                                </div>
+                                <button onclick="copyToClipboard('(505) 8802-3999', 'Teléfono de Lic. Tania Hernández copiado')" title="Copiar teléfono" class="no-print p-2 rounded-lg bg-slate-800 hover:bg-cyan-600 text-slate-300 hover:text-white transition-colors">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-8 border-t border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>
+                &copy; <span id="current-year"></span> <strong class="text-slate-200">David Briceño Aguilar</strong>. Todos los derechos reservados.
+            </p>
+            <div class="no-print flex items-center gap-4">
+                <button onclick="downloadSourceHTML()" class="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Descargar código index.html</span>
+                </button>
+                <span>•</span>
+                <a href="#inicio" class="hover:text-cyan-400 transition-colors flex items-center gap-1">
+                    <span>Subir</span>
+                    <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Interactiva JavaScript -->
+    <script>
+        // Inicializar año actual y preferencias de tema
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Cargar preferencia de modo oscuro/claro
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+                updateThemeIcon(true);
+            } else {
+                document.documentElement.classList.remove('dark');
+                updateThemeIcon(false);
+            }
+        });
+
+        // Alternar Modo Claro / Oscuro
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcon(isDark);
+        });
+
+        function updateThemeIcon(isDark) {
+            const icon = document.getElementById('theme-icon');
+            if (isDark) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun', 'text-amber-400');
+            } else {
+                icon.classList.remove('fa-sun', 'text-amber-400');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // Menú Móvil
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Notificación Toast
+        let toastTimeout;
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMessage.textContent = message;
+            toastIcon.className = isSuccess 
+                ? 'fa-solid fa-circle-check text-cyan-400 text-base' 
+                : 'fa-solid fa-circle-info text-amber-400 text-base';
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3200);
+        }
+
+        // Copiar al portapapeles (compatible con iframes y navegadores modernos)
+        function copyToClipboard(text, successMessage) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMessage || 'Copiado al portapapeles');
+            } catch (err) {
+                showToast('No se pudo copiar automáticamente', false);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Imprimir / Guardar CV en PDF
+        function printCV() {
+            // Asegurar que todas las tarjetas de experiencia estén expandidas antes de imprimir
+            document.querySelectorAll('.timeline-details').forEach(el => {
+                el.classList.remove('hidden');
+            });
+            window.print();
+        }
+
+        // Filtrar tarjetas de experiencia
+        function filterExperience(category, btnElement) {
+            // Actualizar estado visual de los botones
+            document.querySelectorAll('.exp-filter-btn').forEach(btn => {
+                btn.className = 'exp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-cyan-500 transition-colors';
+            });
+            btnElement.className = 'exp-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white dark:bg-cyan-600 transition-colors';
+
+            // Mostrar u ocultar tarjetas según categoría
+            document.querySelectorAll('.exp-card').forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Expandir / Contraer detalles de un puesto laboral
+        function toggleExpDetails(btn) {
+            const card = btn.closest('.exp-card');
+            const details = card.querySelector('.timeline-details');
+            const icon = btn.querySelector('i');
+
+            details.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        // Vista previa local de fotografía de perfil
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('avatar-image');
+                const monogram = document.getElementById('avatar-monogram');
+                
+                img.src = e.target.result;
+                img.classList.remove('hidden');
+                monogram.classList.add('hidden');
+                showToast('Fotografía cargada en vista previa local');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Descargar el archivo fuente index.html listo para subir a GitHub Pages
+        function downloadSourceHTML() {
+            try {
+                // Clonar el documento actual para limpiar estados temporales antes de exportar
+                const docClone = document.documentElement.cloneNode(true);
+                
+                // Restaurar monograma limpio si se había subido una foto temporal en base64
+                const clonedImg = docClone.querySelector('#avatar-image');
+                const clonedMono = docClone.querySelector('#avatar-monogram');
+                if (clonedImg && clonedMono) {
+                    clonedImg.src = '';
+                    clonedImg.classList.add('hidden');
+                    clonedMono.classList.remove('hidden');
+                }
+
+                // Ocultar toast si estaba visible
+                const clonedToast = docClone.querySelector('#toast');
+                if (clonedToast) {
+                    clonedToast.classList.add('translate-y-20', 'opacity-0');
+                }
+
+                const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                showToast('Archivo index.html descargado. ¡Listo para GitHub Pages!');
+            } catch (error) {
+                showToast('Error al generar el archivo index.html', false);
+            }
+        }
+    </script>
+</body>
+</html>
